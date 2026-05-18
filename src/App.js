@@ -29,7 +29,7 @@ function AppRoutes() {
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename="/web2pdf">
       <AppRoutes />
     </BrowserRouter>
   );
