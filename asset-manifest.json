@@ -1,0 +1,13 @@
+{
+  "files": {
+    "main.css": "/web2pdf/static/css/main.bcb61d07.css",
+    "main.js": "/web2pdf/static/js/main.d3c137b0.js",
+    "index.html": "/web2pdf/index.html",
+    "main.bcb61d07.css.map": "/web2pdf/static/css/main.bcb61d07.css.map",
+    "main.d3c137b0.js.map": "/web2pdf/static/js/main.d3c137b0.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.bcb61d07.css",
+    "static/js/main.d3c137b0.js"
+  ]
+}
