@@ -1,0 +1,2209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Double Girder EOT Cranes | TECHLERS</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --red: #c0392b;
+    --red-dark: #a93226;
+    --dark: #1a1a1a;
+    --gray-bg: #f8f8f8;
+    --text: #333;
+    --text-light: #666;
+    --white: #fff;
+    --border: #e0e0e0;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  img { display: block; max-width: 100%; }
+
+  a { text-decoration: none; color: inherit; }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 28px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: none;
+    letter-spacing: 0.3px;
+  }
+
+  .btn-red {
+    background: var(--red);
+    color: var(--white);
+  }
+
+  .btn-red:hover {
+    background: var(--red-dark);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(192,57,43,0.35);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    border: 2px solid var(--white);
+  }
+
+  .btn-outline:hover {
+    background: var(--white);
+    color: var(--dark);
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 14px;
+    display: block;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    background: var(--dark);
+    height: 60px;
+    transition: box-shadow 0.3s ease;
+  }
+
+  nav.scrolled {
+    box-shadow: 0 2px 20px rgba(0,0,0,0.4);
+  }
+
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .nav-logo {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--white);
+    letter-spacing: 2px;
+  }
+
+  .nav-logo span { color: var(--red); }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    list-style: none;
+  }
+
+  .nav-links > li { position: relative; }
+
+  .nav-links > li > a {
+    color: rgba(255,255,255,0.85);
+    font-size: 13.5px;
+    font-weight: 500;
+    padding: 8px 14px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: color 0.2s, background 0.2s;
+  }
+
+  .nav-links > li > a:hover,
+  .nav-links > li > a.active {
+    color: var(--white);
+    background: rgba(255,255,255,0.08);
+  }
+
+  .nav-links > li > a .fa-chevron-down {
+    font-size: 9px;
+    opacity: 0.7;
+    transition: transform 0.2s;
+  }
+
+  .nav-links > li:hover > a .fa-chevron-down { transform: rotate(180deg); }
+
+  .dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    background: var(--white);
+    border-radius: 6px;
+    min-width: 220px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: all 0.2s ease;
+    list-style: none;
+    padding: 8px 0;
+    border-top: 3px solid var(--red);
+  }
+
+  .nav-links > li:hover .dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .dropdown li a {
+    display: block;
+    padding: 10px 18px;
+    font-size: 13.5px;
+    color: var(--text);
+    font-weight: 500;
+    transition: background 0.15s, color 0.15s;
+  }
+
+  .dropdown li a:hover {
+    background: var(--gray-bg);
+    color: var(--red);
+    padding-left: 22px;
+  }
+
+  .nav-cta { margin-left: 12px; }
+
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 6px;
+  }
+
+  .hamburger span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--white);
+    border-radius: 2px;
+    transition: all 0.3s ease;
+  }
+
+  .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    top: 60px;
+    left: 0;
+    right: 0;
+    background: var(--dark);
+    z-index: 999;
+    padding: 16px 24px 24px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    max-height: calc(100vh - 60px);
+    overflow-y: auto;
+  }
+
+  .mobile-menu.open { display: block; }
+
+  .mobile-menu a {
+    display: block;
+    color: rgba(255,255,255,0.85);
+    font-size: 15px;
+    font-weight: 500;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .mobile-menu a:last-child { border-bottom: none; }
+  .mobile-menu a:hover { color: var(--white); }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 85vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: var(--dark);
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background-image: url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1600&q=80');
+    background-size: cover;
+    background-position: center;
+    filter: brightness(0.35);
+  }
+
+  .hero-decoratives {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .hero-num {
+    position: absolute;
+    font-size: clamp(80px, 14vw, 180px);
+    font-weight: 900;
+    color: rgba(255,255,255,0.04);
+    line-height: 1;
+    user-select: none;
+  }
+
+  .hero-num-415 { top: 5%; left: -2%; }
+  .hero-num-110 { bottom: 8%; right: 5%; }
+  .hero-num-101 { top: 45%; left: 60%; }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 780px;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(192,57,43,0.25);
+    border: 1px solid rgba(192,57,43,0.5);
+    color: #f5a49a;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 20px;
+    margin-bottom: 24px;
+  }
+
+  .hero-badge i { font-size: 10px; }
+
+  .hero-content h1 {
+    font-size: clamp(28px, 4.5vw, 54px);
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1.15;
+    margin-bottom: 20px;
+    letter-spacing: -0.5px;
+  }
+
+  .hero-content h1 span { color: var(--red); }
+
+  .hero-content p {
+    font-size: clamp(14px, 1.5vw, 17px);
+    color: rgba(255,255,255,0.75);
+    max-width: 560px;
+    margin-bottom: 36px;
+    line-height: 1.7;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 40px;
+    margin-top: 48px;
+    padding-top: 32px;
+    border-top: 1px solid rgba(255,255,255,0.12);
+  }
+
+  .hero-stat-value {
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1;
+  }
+
+  .hero-stat-value span { color: var(--red); font-size: 24px; }
+
+  .hero-stat-label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.55);
+    margin-top: 4px;
+    letter-spacing: 0.5px;
+  }
+
+  /* ─── SECTION 3: BUILT FOR STRENGTH ─── */
+  #strength {
+    padding: 90px 0;
+    background: var(--white);
+  }
+
+  .strength-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: start;
+  }
+
+  .strength-left h2 {
+    font-size: clamp(26px, 3vw, 38px);
+    font-weight: 800;
+    color: var(--dark);
+    line-height: 1.2;
+    margin-bottom: 10px;
+    letter-spacing: -0.3px;
+  }
+
+  .strength-label-eng {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--red);
+    display: block;
+    margin-bottom: 16px;
+  }
+
+  .strength-right p {
+    font-size: 15px;
+    color: var(--text-light);
+    line-height: 1.8;
+    margin-bottom: 28px;
+  }
+
+  .strength-bullets {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 24px;
+    margin-bottom: 36px;
+  }
+
+  .strength-bullets li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .strength-bullets li::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    background: var(--red);
+    border-radius: 50%;
+    margin-top: 6px;
+    flex-shrink: 0;
+  }
+
+  .divider-line {
+    width: 60px;
+    height: 4px;
+    background: var(--red);
+    border-radius: 2px;
+    margin: 20px 0 24px;
+  }
+
+  /* ─── SECTION 4: KEY HIGHLIGHTS ─── */
+  #highlights {
+    padding: 90px 0;
+    background: var(--gray-bg);
+  }
+
+  .highlights-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 36px;
+  }
+
+  .highlights-header h2 {
+    font-size: clamp(24px, 2.8vw, 36px);
+    font-weight: 800;
+    color: var(--dark);
+    max-width: 500px;
+    line-height: 1.25;
+  }
+
+  .slider-arrows {
+    display: flex;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .arrow-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 2px solid var(--dark);
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 14px;
+    color: var(--dark);
+  }
+
+  .arrow-btn:hover {
+    background: var(--dark);
+    color: var(--white);
+  }
+
+  .highlights-slider {
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+    height: 480px;
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+  }
+
+  .slide.active {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  .slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.55);
+  }
+
+  .slide-card {
+    position: absolute;
+    bottom: 28px;
+    left: 28px;
+    background: var(--white);
+    border-radius: 8px;
+    padding: 22px 26px;
+    max-width: 340px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+    border-left: 4px solid var(--red);
+  }
+
+  .slide-card h3 {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 8px;
+  }
+
+  .slide-card p {
+    font-size: 13.5px;
+    color: var(--text-light);
+    line-height: 1.65;
+  }
+
+  .slide-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 20px;
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--border);
+    cursor: pointer;
+    transition: background 0.2s, width 0.2s;
+    border: none;
+  }
+
+  .dot.active {
+    background: var(--red);
+    width: 24px;
+    border-radius: 4px;
+  }
+
+  /* ─── SECTION 5: TECHNOLOGY ─── */
+  #technology {
+    padding: 90px 0;
+    background: var(--white);
+  }
+
+  .tech-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .tech-left h2 {
+    font-size: clamp(24px, 2.8vw, 36px);
+    font-weight: 800;
+    color: var(--dark);
+    line-height: 1.25;
+    margin-bottom: 20px;
+  }
+
+  .tech-left p {
+    font-size: 15px;
+    color: var(--text-light);
+    line-height: 1.8;
+    margin-bottom: 28px;
+  }
+
+  .tech-features {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .tech-feature {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .tech-feature i {
+    width: 34px;
+    height: 34px;
+    background: rgba(192,57,43,0.1);
+    color: var(--red);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 13px;
+  }
+
+  .tech-right {
+    position: relative;
+    border-radius: 10px;
+    overflow: visible;
+  }
+
+  .tech-img-wrap {
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .tech-img-wrap img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+  }
+
+  .hotspot {
+    position: absolute;
+    background: var(--white);
+    border-radius: 8px;
+    padding: 14px 18px;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.18);
+    max-width: 200px;
+    z-index: 10;
+    border-left: 3px solid var(--red);
+  }
+
+  .hotspot::before {
+    content: '';
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: var(--red);
+    border-radius: 50%;
+    border: 2px solid white;
+    box-shadow: 0 0 0 3px rgba(192,57,43,0.3);
+  }
+
+  .hotspot-1 {
+    bottom: -18px;
+    left: 16px;
+  }
+
+  .hotspot-1::before { top: -20px; left: 18px; }
+
+  .hotspot-2 {
+    top: 30%;
+    right: -20px;
+  }
+
+  .hotspot-2::before { top: 50%; left: -18px; }
+
+  .hotspot h4 {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 4px;
+  }
+
+  .hotspot p {
+    font-size: 11.5px;
+    color: var(--text-light);
+    line-height: 1.5;
+  }
+
+  /* ─── SECTION 6: KEY CALLOUTS / TABS ─── */
+  #callouts {
+    padding: 90px 0;
+    background: var(--gray-bg);
+  }
+
+  .callouts-header {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .callouts-header h2 {
+    font-size: clamp(24px, 2.8vw, 36px);
+    font-weight: 800;
+    color: var(--dark);
+  }
+
+  .tabs-nav {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    margin-bottom: 40px;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 0;
+  }
+
+  .tab-btn {
+    flex: 1;
+    padding: 13px 20px;
+    background: var(--white);
+    border: none;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text-light);
+    cursor: pointer;
+    transition: all 0.2s;
+    border-right: 1px solid var(--border);
+  }
+
+  .tab-btn:last-child { border-right: none; }
+
+  .tab-btn.active {
+    background: var(--red);
+    color: var(--white);
+  }
+
+  .tab-btn:hover:not(.active) {
+    background: var(--gray-bg);
+    color: var(--text);
+  }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  .tab-content-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+  }
+
+  .check-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .check-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 14.5px;
+    color: var(--text);
+    line-height: 1.55;
+  }
+
+  .check-list li .check-icon {
+    width: 22px;
+    height: 22px;
+    background: var(--red);
+    color: var(--white);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .tab-img {
+    border-radius: 10px;
+    overflow: hidden;
+    height: 360px;
+  }
+
+  .tab-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* ─── SECTION 7: PROVEN ─── */
+  #proven {
+    padding: 90px 0;
+    background: var(--white);
+  }
+
+  .proven-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .proven-left h2 {
+    font-size: clamp(24px, 2.8vw, 36px);
+    font-weight: 800;
+    color: var(--dark);
+    line-height: 1.25;
+    margin-bottom: 20px;
+  }
+
+  .proven-left p {
+    font-size: 15px;
+    color: var(--text-light);
+    line-height: 1.8;
+    margin-bottom: 28px;
+  }
+
+  .proven-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 32px;
+  }
+
+  .metric {
+    text-align: center;
+    padding: 20px 12px;
+    background: var(--gray-bg);
+    border-radius: 8px;
+    border-top: 3px solid var(--red);
+  }
+
+  .metric-value {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--red);
+    line-height: 1;
+  }
+
+  .metric-label {
+    font-size: 12px;
+    color: var(--text-light);
+    margin-top: 5px;
+    line-height: 1.4;
+  }
+
+  .proven-right {
+    border-radius: 10px;
+    overflow: hidden;
+    height: 440px;
+  }
+
+  .proven-right img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* ─── SECTION 8: SUCCESS STORY ─── */
+  #success {
+    padding: 90px 0;
+    background: var(--dark);
+  }
+
+  .success-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .success-label {
+    color: var(--red);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .success-left h2 {
+    font-size: clamp(22px, 2.5vw, 32px);
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1.3;
+    margin-bottom: 18px;
+  }
+
+  .success-left p {
+    font-size: 14.5px;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.8;
+    margin-bottom: 24px;
+  }
+
+  .success-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+
+  .success-bullets li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    color: rgba(255,255,255,0.8);
+  }
+
+  .success-bullets li i {
+    color: var(--red);
+    margin-top: 3px;
+    flex-shrink: 0;
+  }
+
+  .success-right {
+    border-radius: 10px;
+    overflow: hidden;
+    height: 420px;
+    position: relative;
+  }
+
+  .success-right img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.7);
+  }
+
+  .success-overlay-tag {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    background: var(--red);
+    color: var(--white);
+    padding: 8px 16px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  /* ─── SECTION 9: FAQ ─── */
+  #faq {
+    padding: 90px 0;
+    background: var(--gray-bg);
+  }
+
+  .faq-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 60px;
+    align-items: start;
+  }
+
+  .faq-left h2 {
+    font-size: clamp(22px, 2.5vw, 32px);
+    font-weight: 800;
+    color: var(--dark);
+    line-height: 1.3;
+    margin-bottom: 18px;
+  }
+
+  .faq-left p {
+    font-size: 14px;
+    color: var(--text-light);
+    line-height: 1.75;
+    margin-bottom: 28px;
+  }
+
+  .accordion-item {
+    background: var(--white);
+    border-radius: 8px;
+    margin-bottom: 12px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+
+  .accordion-item.open {
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    border-color: rgba(192,57,43,0.3);
+  }
+
+  .accordion-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 20px;
+    cursor: pointer;
+    user-select: none;
+    gap: 12px;
+  }
+
+  .accordion-header h4 {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--dark);
+    line-height: 1.4;
+  }
+
+  .accordion-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--gray-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.2s, transform 0.3s;
+    font-size: 12px;
+    color: var(--text);
+  }
+
+  .accordion-item.open .accordion-icon {
+    background: var(--red);
+    color: var(--white);
+    transform: rotate(180deg);
+  }
+
+  .accordion-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease, padding 0.25s ease;
+  }
+
+  .accordion-item.open .accordion-body {
+    max-height: 300px;
+  }
+
+  .accordion-body p {
+    padding: 0 20px 18px;
+    font-size: 13.5px;
+    color: var(--text-light);
+    line-height: 1.75;
+    border-top: 1px solid var(--border);
+    padding-top: 16px;
+  }
+
+  /* ─── SECTION 10: CONTACT CTA ─── */
+  #contact {
+    padding: 90px 0;
+    background: var(--white);
+  }
+
+  .contact-label {
+    color: var(--red);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 16px;
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 64px;
+    align-items: start;
+  }
+
+  .contact-left h2 {
+    font-size: clamp(24px, 2.8vw, 36px);
+    font-weight: 800;
+    color: var(--dark);
+    line-height: 1.25;
+    margin-bottom: 28px;
+  }
+
+  .contact-details {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .contact-detail {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .contact-detail-icon {
+    width: 40px;
+    height: 40px;
+    background: rgba(192,57,43,0.1);
+    color: var(--red);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .contact-detail-text strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 2px;
+  }
+
+  .contact-detail-text span {
+    font-size: 13.5px;
+    color: var(--text-light);
+  }
+
+  .contact-form {
+    background: var(--gray-bg);
+    border-radius: 12px;
+    padding: 36px;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+
+  .form-group:last-of-type { margin-bottom: 0; }
+
+  .form-group label {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text);
+    letter-spacing: 0.2px;
+  }
+
+  .form-group label .req { color: var(--red); }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    padding: 11px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 6px;
+    font-size: 14px;
+    font-family: inherit;
+    color: var(--text);
+    background: var(--white);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--red);
+    box-shadow: 0 0 0 3px rgba(192,57,43,0.1);
+  }
+
+  .form-group textarea {
+    height: 110px;
+    resize: vertical;
+  }
+
+  .form-submit {
+    margin-top: 20px;
+    text-align: right;
+  }
+
+  .form-submit .btn {
+    padding: 14px 36px;
+    font-size: 14.5px;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--dark);
+    padding: 0;
+  }
+
+  .footer-top {
+    padding: 64px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .footer-top-inner {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 48px;
+    align-items: center;
+  }
+
+  .footer-tagline {
+    font-size: clamp(26px, 3.5vw, 44px);
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1.2;
+    max-width: 580px;
+    letter-spacing: -0.5px;
+  }
+
+  .footer-tagline span { color: var(--red); }
+
+  .footer-badges {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .badge-circle {
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 8px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.8);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    gap: 3px;
+    padding: 8px;
+    background: rgba(255,255,255,0.05);
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .badge-circle:hover {
+    border-color: var(--red);
+    background: rgba(192,57,43,0.12);
+  }
+
+  .badge-circle i {
+    font-size: 20px;
+    color: var(--white);
+    margin-bottom: 3px;
+  }
+
+  .footer-main {
+    padding: 48px 0 36px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .footer-columns {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+  }
+
+  .footer-brand .nav-logo {
+    font-size: 20px;
+    margin-bottom: 16px;
+    display: inline-block;
+  }
+
+  .footer-brand p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.75;
+    max-width: 280px;
+    margin-bottom: 20px;
+  }
+
+  .footer-social {
+    display: flex;
+    gap: 10px;
+  }
+
+  .social-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255,255,255,0.6);
+    font-size: 13px;
+    transition: all 0.2s;
+  }
+
+  .social-icon:hover {
+    background: var(--red);
+    border-color: var(--red);
+    color: var(--white);
+  }
+
+  .footer-col h5 {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 18px;
+  }
+
+  .footer-col ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .footer-col ul li a {
+    font-size: 13.5px;
+    color: rgba(255,255,255,0.65);
+    transition: color 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .footer-col ul li a:hover { color: var(--white); }
+
+  .footer-col ul li a::before {
+    content: '';
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--red);
+    flex-shrink: 0;
+  }
+
+  .footer-bottom {
+    padding: 20px 0;
+  }
+
+  .footer-bottom-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .footer-bottom p {
+    font-size: 12.5px;
+    color: rgba(255,255,255,0.4);
+  }
+
+  .footer-bottom-links {
+    display: flex;
+    gap: 20px;
+  }
+
+  .footer-bottom-links a {
+    font-size: 12.5px;
+    color: rgba(255,255,255,0.4);
+    transition: color 0.15s;
+  }
+
+  .footer-bottom-links a:hover { color: rgba(255,255,255,0.8); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 1024px) {
+    .strength-grid,
+    .tech-grid,
+    .proven-grid,
+    .success-grid,
+    .faq-grid,
+    .contact-grid {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+
+    .tab-content-grid { grid-template-columns: 1fr; gap: 32px; }
+
+    .footer-columns { grid-template-columns: 1fr 1fr; gap: 32px; }
+
+    .footer-top-inner {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    .footer-badges { justify-content: flex-start; }
+
+    .hotspot-2 { right: 0; top: 20%; }
+
+    .contact-grid { grid-template-columns: 1fr; }
+
+    .tech-img-wrap img { height: 320px; }
+  }
+
+  @media (max-width: 768px) {
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: flex; }
+
+    #hero { min-height: 90vh; padding-top: 60px; }
+
+    .hero-stats { gap: 20px; flex-wrap: wrap; }
+
+    .strength-bullets { grid-template-columns: 1fr; }
+
+    .highlights-header { flex-direction: column; align-items: flex-start; gap: 16px; }
+
+    .highlights-slider { height: 340px; }
+
+    .slide-card { max-width: calc(100% - 40px); }
+
+    .form-row { grid-template-columns: 1fr; }
+
+    .footer-columns { grid-template-columns: 1fr; }
+
+    .footer-top-inner { grid-template-columns: 1fr; }
+
+    .proven-metrics { grid-template-columns: 1fr 1fr; }
+
+    .tab-img { height: 240px; }
+
+    .proven-right { height: 280px; }
+    .success-right { height: 280px; }
+
+    .hotspot-1, .hotspot-2 { display: none; }
+
+    .footer-bottom-inner { flex-direction: column; text-align: center; }
+  }
+
+  @media (max-width: 480px) {
+    .container { padding: 0 16px; }
+
+    .hero-stats { gap: 16px; }
+
+    .proven-metrics { grid-template-columns: 1fr; }
+
+    section { padding: 60px 0 !important; }
+  }
+
+  /* Utility */
+  .mt-32 { margin-top: 32px; }
+  .text-center { text-align: center; }
+</style>
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">TECH<span>LERS</span></a>
+
+    <ul class="nav-links">
+      <li><a href="#strength">Company</a></li>
+      <li>
+        <a href="#">Cranes &amp; Hoists <i class="fa fa-chevron-down"></i></a>
+        <ul class="dropdown">
+          <li><a href="#">Double Girder EOT Cranes</a></li>
+          <li><a href="#">Single Girder EOT Cranes</a></li>
+          <li><a href="#">Overhead Cranes</a></li>
+          <li><a href="#">Gantry Cranes</a></li>
+          <li><a href="#">Wire Rope Hoists</a></li>
+          <li><a href="#">Chain Hoists</a></li>
+        </ul>
+      </li>
+      <li><a href="#faq">Knowledge</a></li>
+      <li><a href="#">Events</a></li>
+      <li><a href="#contact">Contact Us</a></li>
+    </ul>
+
+    <a href="#contact" class="btn btn-red nav-cta">Get a Quote</a>
+
+    <div class="hamburger" id="hamburger" aria-label="Menu" role="button" tabindex="0">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#strength">Company</a>
+  <a href="#">Cranes &amp; Hoists</a>
+  <a href="#faq">Knowledge</a>
+  <a href="#">Events</a>
+  <a href="#contact">Contact Us</a>
+  <a href="#contact" style="color:var(--red); font-weight:700; margin-top:8px;">Get a Quote</a>
+</div>
+
+<!-- ─── HERO ─── -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-decoratives">
+    <span class="hero-num hero-num-415">415</span>
+    <span class="hero-num hero-num-110">110</span>
+    <span class="hero-num hero-num-101">101</span>
+  </div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <i class="fa fa-industry"></i>
+        Heavy-Duty Lifting Solutions
+      </div>
+      <h1>Double Girder EOT Cranes for <span>Heavy-Duty,</span> High-Capacity Lifting</h1>
+      <p>Precision-engineered overhead cranes designed for demanding industrial environments. Built to handle capacities up to 500 tonnes with class-leading reliability and safety.</p>
+      <div style="display:flex; gap:14px; flex-wrap:wrap;">
+        <a href="#highlights" class="btn btn-red">Discover More <i class="fa fa-arrow-right"></i></a>
+        <a href="#contact" class="btn btn-outline">Get a Quote</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-value">500<span>T</span></div>
+          <div class="hero-stat-label">Max Lifting Capacity</div>
+        </div>
+        <div>
+          <div class="hero-stat-value">30+</div>
+          <div class="hero-stat-label">Years of Engineering</div>
+        </div>
+        <div>
+          <div class="hero-stat-value">1200+</div>
+          <div class="hero-stat-label">Installations Worldwide</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SECTION 3: BUILT FOR STRENGTH ─── -->
+<section id="strength">
+  <div class="container">
+    <div class="strength-grid">
+      <div class="strength-left">
+        <span class="strength-label-eng">Engineered Strength</span>
+        <h2>Built for Strength, Precision &amp; Continuous Industrial Operation</h2>
+        <div class="divider-line"></div>
+        <p style="font-size:14px; color:var(--text-light); line-height:1.7; margin-top: 16px;">Our double girder EOT cranes represent the pinnacle of heavy-lift engineering — trusted across steel plants, shipyards, automotive facilities and power generation units globally.</p>
+      </div>
+      <div class="strength-right">
+        <p>Manufactured to the highest international standards, our Double Girder EOT Cranes are engineered for heavy-duty cycles with enhanced flexibility. Each unit undergoes rigorous quality testing and is designed for seamless integration into your existing facility layout. Our cranes deliver consistent performance across 24/7 operational environments without compromise on safety or efficiency.</p>
+        <p>Backed by ISO-certified manufacturing processes, we ensure every crane delivers optimal load distribution, precise positioning, and minimal downtime throughout its operational lifespan.</p>
+        <ul class="strength-bullets">
+          <li>Superior structural rigidity with dual main girder configuration</li>
+          <li>Advanced variable frequency drive (VFD) control system</li>
+          <li>Designed for Class D–F duty cycles per IS/FEM standards</li>
+          <li>Seamless integration with existing rail systems and buildings</li>
+          <li>Custom span lengths up to 35 meters with precise tolerances</li>
+        </ul>
+        <a href="#" class="btn btn-red"><i class="fa fa-download"></i> Download Catalog</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SECTION 4: KEY HIGHLIGHTS SLIDER ─── -->
+<section id="highlights">
+  <div class="container">
+    <div class="highlights-header">
+      <div>
+        <span class="section-label">Key Highlights</span>
+        <h2>Designed for Heavy Industrial Performance</h2>
+      </div>
+      <div class="slider-arrows">
+        <button class="arrow-btn" id="prevSlide" aria-label="Previous slide"><i class="fa fa-arrow-left"></i></button>
+        <button class="arrow-btn" id="nextSlide" aria-label="Next slide"><i class="fa fa-arrow-right"></i></button>
+      </div>
+    </div>
+
+    <div class="highlights-slider" id="slider">
+      <div class="slide active">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1200&q=80" alt="Low Headroom Crane">
+        <div class="slide-card">
+          <h3>Low Headroom Advantage</h3>
+          <p>Optimized hook approach height maximizes lifting in space-constrained environments, allowing full utilization of existing building height without structural modifications.</p>
+        </div>
+      </div>
+      <div class="slide">
+        <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1200&q=80" alt="High Load Capacity">
+        <div class="slide-card">
+          <h3>High Load Capacity</h3>
+          <p>Engineered to handle loads from 5 tonnes up to 500 tonnes with exceptional stability and precision positioning across the full span of the crane runway.</p>
+        </div>
+      </div>
+      <div class="slide">
+        <img src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?w=1200&q=80" alt="Advanced Safety Systems">
+        <div class="slide-card">
+          <h3>Advanced Safety Systems</h3>
+          <p>Multi-layer protection including overload limiters, anti-collision systems, and emergency braking ensure personnel and equipment safety in every operational cycle.</p>
+        </div>
+      </div>
+      <div class="slide">
+        <img src="https://images.unsplash.com/photo-1565008447742-97f6f38c985c?w=1200&q=80" alt="Smart Controls">
+        <div class="slide-card">
+          <h3>Intelligent Control Systems</h3>
+          <p>PLC-based controls with remote monitoring, data logging, and predictive maintenance alerts keep your operations running at peak efficiency around the clock.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-dots" id="slideDots">
+      <button class="dot active" data-index="0"></button>
+      <button class="dot" data-index="1"></button>
+      <button class="dot" data-index="2"></button>
+      <button class="dot" data-index="3"></button>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SECTION 5: TECHNOLOGY ─── -->
+<section id="technology">
+  <div class="container">
+    <div class="tech-grid">
+      <div class="tech-left">
+        <span class="section-label">Technology Section</span>
+        <h2>Where Engineering Meets Effortless Load Control</h2>
+        <p>Our proprietary drive and control architecture delivers smooth, jerk-free motion across all crane movements. Precision encoders and feedback loops maintain positioning accuracy within ±2mm — critical for automated and semi-automated processes.</p>
+        <div class="tech-features">
+          <div class="tech-feature">
+            <i class="fa fa-microchip"></i>
+            <span>Siemens &amp; Schneider VFD Drive Technology</span>
+          </div>
+          <div class="tech-feature">
+            <i class="fa fa-wifi"></i>
+            <span>Remote Monitoring &amp; SCADA Integration Ready</span>
+          </div>
+          <div class="tech-feature">
+            <i class="fa fa-shield-halved"></i>
+            <span>EN 13001 &amp; IS 3177 Compliant Safety Systems</span>
+          </div>
+          <div class="tech-feature">
+            <i class="fa fa-gears"></i>
+            <span>Hardened Alloy Steel Gears &amp; Drum Assembly</span>
+          </div>
+          <div class="tech-feature">
+            <i class="fa fa-bolt"></i>
+            <span>Energy-Efficient Regenerative Braking</span>
+          </div>
+        </div>
+      </div>
+      <div class="tech-right">
+        <div class="tech-img-wrap">
+          <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=900&q=80" alt="Double Girder EOT Crane Technology">
+          <div class="hotspot hotspot-1">
+            <h4>Robust Steel Structure</h4>
+            <p>FEA-optimized box girder fabrication with ultrasonic weld testing for maximum fatigue life.</p>
+          </div>
+          <div class="hotspot hotspot-2">
+            <h4>Lift Precision</h4>
+            <p>±2mm positioning accuracy with encoder-based closed-loop speed control.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SECTION 6: KEY CALLOUTS / TABS ─── -->
+<section id="callouts">
+  <div class="container">
+    <div class="callouts-header">
+      <span class="section-label">Key Callouts</span>
+      <h2>Everything You Need to Know at a Glance</h2>
+    </div>
+
+    <div class="tabs-nav">
+      <button class="tab-btn active" data-tab="benefits">Benefits</button>
+      <button class="tab-btn" data-tab="applications">Applications</button>
+      <button class="tab-btn" data-tab="specs">Technical Specs</button>
+    </div>
+
+    <!-- Benefits -->
+    <div class="tab-panel active" id="tab-benefits">
+      <div class="tab-content-grid">
+        <ul class="check-list">
+          <li>
+            <span class="check-icon"><i class="fa fa-check"></i></span>
+            <div><strong>Extended Service Life</strong> — Engineered for 25+ years of continuous operation with minimal maintenance interventions and readily available spare parts.</div>
+          </li>
+          <li>
+            <span class="check-icon"><i class="fa fa-check"></i></span>
+            <div><strong>Higher Hook Height Utilization</strong> — Trolley-mounted hoist design eliminates bottom flange travel limitations, maximizing usable lift height in your facility.</div>
+          </li>
+          <li>
+            <span class="check-icon"><i class="fa fa-check"></i></span>
+            <div><strong>Reduced Operational Costs</strong> — Regenerative drives and optimized motor sizing deliver 20–30% energy savings versus conventional crane designs.</div>
+          </li>
+          <li>
+            <span class="check-icon"><i class="fa fa-check"></i></span>
+            <div><strong>Superior Load Control</strong> — Dual hoisting mechanism options with independent or synchronized control for asymmetric and tandem lifts.</div>
+          </li>
+          <li>
+            <span class="check-icon"><i class="fa fa-check"></i></span>
+            <div><strong>Scalable Automation</strong> — Ready for semi-automatic to fully autonomous operation with minimal hardware upgrades as your needs evolve.</div>
+          </li>
+        </ul>
+        <div class="tab-img">
+          <img src="https://images.unsplash.com/photo-1581092921461-39b9d08a9b21?w=700&q=80" alt="Industrial worker with crane">
+        </div>
+      </div>
+    </div>
+
+    <!-- Applications -->
+    <div class="tab-panel" id="tab-applications">
+      <div class="tab-content-grid">
+        <ul class="check-list">
+          <li>
+            <span class="check-icon"><i class="fa fa-check"></i></span>
+            <div><strong>Steel Mills &amp; Foundries</strong> — Ladle cranes, charging cranes, and coil handling in extreme heat and harsh ambient conditions.</div>
+          </li>
+          <li>
+            <span class="check-icon"><i class="fa fa-check"></i></span>
+            <div><strong>Shipbuilding &amp; Offshore</strong> — Block assembly, module lifting, and heavy component transfer in marine environments.</div>
+          </li>
+          <li>
+            <span class="check-icon"><i class="fa fa-check"></i></span>
+            <div><strong>Automotive Manufacturing</strong> — Press shop, body shop, and powertrain assembly with precise positioning for automated line integration.</div>
+          </li>
+          <li>
+            <span class="check-icon"><i class="fa fa-check"></i></span>
+            <div><strong>Power Generation</strong> — Turbine and generator installation, transformer handling, and nuclear-grade specialty lifts.</div>
+          </li>
+          <li>
+            <span class="check-icon"><i class="fa fa-check"></i></span>
+            <div><strong>Mining &amp; Heavy Process</strong> — Ore handling, crusher maintenance, and heavy equipment changeouts in demanding process environments.</div>
+          </li>
+        </ul>
+        <div class="tab-img">
+          <img src="https://images.unsplash.com/photo-1565008447742-97f6f38c985c?w=700&q=80" alt="Industrial applications">
+        </div>
+      </div>
+    </div>
+
+    <!-- Technical Specs -->
+    <div class="tab-panel" id="tab-specs">
+      <div class="tab-content-grid">
+        <ul class="check-list">
+          <li>
+            <span class="check-icon"><i class="fa fa-check"></i></span>
+            <div><strong>Lifting Capacity</strong> — 5 tonnes to 500 tonnes standard range; custom capacities available upon request for specialized applications.</div>
+          </li>
+          <li>
+            <span class="check-icon"><i class="fa fa-check"></i></span>
+            <div><strong>Span Range</strong> — 6 metres to 35 metres standard; up to 50 metres for special purpose cranes with additional engineering review.</div>
+          </li>
+          <li>
+            <span class="check-icon"><i class="fa fa-check"></i></span>
+            <div><strong>Duty Classification</strong> — Class M3 to M8 per FEM 1.001; equivalent IS 3177 Class II to V duty cycle classifications.</div>
+          </li>
+          <li>
+            <span class="check-icon"><i class="fa fa-check"></i></span>
+            <div><strong>Travel Speed</strong> — Long travel: 5–80 m/min; Cross travel: 2–40 m/min; Hoisting: 0.5–20 m/min with VFD stepless control.</div>
+          </li>
+          <li>
+            <span class="check-icon"><i class="fa fa-check"></i></span>
+            <div><strong>Power Supply</strong> — Standard 415V, 3-phase, 50Hz; custom voltages and frequencies available for international projects.</div>
+          </li>
+        </ul>
+        <div class="tab-img">
+          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700&q=80" alt="Technical specifications">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SECTION 7: PROVEN ─── -->
+<section id="proven">
+  <div class="container">
+    <div class="proven-grid">
+      <div class="proven-left">
+        <span class="section-label">Products &amp; Action</span>
+        <h2>Proven in Real Industrial Environments</h2>
+        <p>From bustling seaports to precision automotive plants, our Double Girder EOT Cranes have been put to the test in the world's most demanding operational settings. Each installation is backed by our full lifecycle support commitment — from pre-engineering to commissioning, operator training, and ongoing preventive maintenance programs.</p>
+        <p>Our global installation base spans over 45 countries across 6 continents, with cranes operating continuously in ambient temperatures ranging from -40°C to +55°C.</p>
+        <div class="proven-metrics">
+          <div class="metric">
+            <div class="metric-value">1200+</div>
+            <div class="metric-label">Active Installations</div>
+          </div>
+          <div class="metric">
+            <div class="metric-value">45+</div>
+            <div class="metric-label">Countries Served</div>
+          </div>
+          <div class="metric">
+            <div class="metric-value">99.7%</div>
+            <div class="metric-label">Uptime Rate</div>
+          </div>
+        </div>
+      </div>
+      <div class="proven-right">
+        <img src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?w=800&q=80" alt="Aerial view of industrial port operations">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SECTION 8: SUCCESS STORY ─── -->
+<section id="success">
+  <div class="container">
+    <div class="success-grid">
+      <div class="success-left">
+        <span class="success-label">Success Story</span>
+        <h2>Manufacturing Plant Productivity Upgrade</h2>
+        <p>A leading automotive component manufacturer in Pune, India required an upgrade of their aging crane fleet to support a 40% production capacity expansion. Techlers deployed a fleet of six 32-tonne Double Girder EOT Cranes with integrated PLC controls and anti-sway technology.</p>
+        <ul class="success-bullets">
+          <li><i class="fa fa-circle-check"></i> 38% reduction in material handling cycle time</li>
+          <li><i class="fa fa-circle-check"></i> Zero lost-time incidents in 24 months post-installation</li>
+          <li><i class="fa fa-circle-check"></i> 22% energy cost savings through VFD regenerative drives</li>
+          <li><i class="fa fa-circle-check"></i> Commissioning completed 6 days ahead of schedule</li>
+          <li><i class="fa fa-circle-check"></i> Full operator training and 5-year AMC coverage included</li>
+        </ul>
+        <a href="#contact" class="btn btn-red">Get Full Breakdown <i class="fa fa-arrow-right"></i></a>
+      </div>
+      <div class="success-right">
+        <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800&q=80" alt="Manufacturing plant with overhead crane">
+        <div class="success-overlay-tag">Case Study</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SECTION 9: FAQ ─── -->
+<section id="faq">
+  <div class="container">
+    <div class="faq-grid">
+      <div class="faq-left">
+        <span class="section-label">FAQ</span>
+        <h2>Quick answers to questions that may interest you</h2>
+        <p>Can't find your answer here? Our engineering team is available to discuss your specific application requirements and provide detailed technical guidance.</p>
+        <a href="#contact" class="btn btn-red" style="margin-top:8px;">Contact Us <i class="fa fa-arrow-right"></i></a>
+      </div>
+
+      <div class="faq-right">
+
+        <div class="accordion-item open">
+          <div class="accordion-header">
+            <h4>What is the maximum lifting capacity of your Double Girder EOT Cranes?</h4>
+            <span class="accordion-icon"><i class="fa fa-chevron-down"></i></span>
+          </div>
+          <div class="accordion-body">
+            <p>Our standard Double Girder EOT Cranes are engineered for lifting capacities ranging from 5 tonnes up to 500 tonnes. For specialized applications — such as nuclear facilities, foundry ladle cranes, or offshore heavy lift — we offer custom engineering solutions that exceed standard capacity ranges. Each crane is designed and tested to IS 3177, FEM 1.001, and EN 13001 standards, ensuring reliable and safe operation throughout the rated capacity range.</p>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-header">
+            <h4>How long does the installation and commissioning process typically take?</h4>
+            <span class="accordion-icon"><i class="fa fa-chevron-down"></i></span>
+          </div>
+          <div class="accordion-body">
+            <p>Installation timelines vary depending on crane capacity, span, and site conditions. As a general guideline, single crane installations typically take 5–14 days, while multi-crane projects may require 3–8 weeks. Our project management team coordinates all civil, electrical, and mechanical works to minimize disruption to your operations. We provide a detailed project schedule at the engineering stage for full transparency.</p>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-header">
+            <h4>What maintenance and after-sales support do you provide?</h4>
+            <span class="accordion-icon"><i class="fa fa-chevron-down"></i></span>
+          </div>
+          <div class="accordion-body">
+            <p>We offer comprehensive Annual Maintenance Contracts (AMC) covering scheduled preventive maintenance, emergency breakdown support, spare parts supply, and operator retraining. Our nationwide service network ensures a maximum 4-hour response time in major industrial zones. Remote diagnostics via our IoT monitoring platform allows proactive identification of maintenance needs before they cause unplanned downtime.</p>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-header">
+            <h4>Can your cranes be integrated with our existing automation systems?</h4>
+            <span class="accordion-icon"><i class="fa fa-chevron-down"></i></span>
+          </div>
+          <div class="accordion-body">
+            <p>Yes. Our cranes are designed for seamless integration with a wide range of industrial automation platforms including Siemens TIA Portal, Rockwell Allen-Bradley, Mitsubishi MELSEC, and other leading PLC ecosystems. We provide standard Modbus, Profibus, Profinet, and EtherNet/IP communication interfaces, and our engineering team can develop custom integration solutions for bespoke requirements including automated storage and retrieval systems (ASRS).</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SECTION 10: CONTACT CTA ─── -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-left">
+        <span class="contact-label">Let's Talk</span>
+        <h2>Need Reliable Lifting Solutions? Talk to Us</h2>
+        <div class="contact-details">
+          <div class="contact-detail">
+            <div class="contact-detail-icon"><i class="fa fa-location-dot"></i></div>
+            <div class="contact-detail-text">
+              <strong>Address</strong>
+              <span>Plot 14, Industrial Estate, Phase II,<br>Pune – 411 019, Maharashtra, India</span>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-detail-icon"><i class="fa fa-phone"></i></div>
+            <div class="contact-detail-text">
+              <strong>Phone</strong>
+              <span>+91 20 2712 4500</span>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-detail-icon"><i class="fa fa-envelope"></i></div>
+            <div class="contact-detail-text">
+              <strong>Email</strong>
+              <span>sales@techlers.com</span>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-detail-icon"><i class="fa fa-clock"></i></div>
+            <div class="contact-detail-text">
+              <strong>Working Hours</strong>
+              <span>Mon – Sat: 9:00 AM – 6:00 PM IST</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form">
+        <h3 style="font-size:18px; font-weight:700; color:var(--dark); margin-bottom:22px;">Send Us a Message</h3>
+        <form id="contactForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fname">First Name</label>
+              <input type="text" id="fname" name="fname" placeholder="John">
+            </div>
+            <div class="form-group">
+              <label for="lname">Last Name</label>
+              <input type="text" id="lname" name="lname" placeholder="Smith">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="email">Email <span class="req">*</span></label>
+            <input type="email" id="email" name="email" placeholder="john.smith@company.com" required>
+          </div>
+          <div class="form-group">
+            <label for="company">Company Name <span class="req">*</span></label>
+            <input type="text" id="company" name="company" placeholder="Your Company Ltd." required>
+          </div>
+          <div class="form-group">
+            <label for="country">Country</label>
+            <select id="country" name="country">
+              <option value="">Select your country</option>
+              <option>India</option>
+              <option>United States</option>
+              <option>United Kingdom</option>
+              <option>Germany</option>
+              <option>UAE</option>
+              <option>Singapore</option>
+              <option>Australia</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Tell us about your lifting requirements — capacity, span, duty cycle, application, etc."></textarea>
+          </div>
+          <div class="form-submit">
+            <button type="submit" class="btn btn-red">Send Message <i class="fa fa-paper-plane"></i></button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-top">
+    <div class="container">
+      <div class="footer-top-inner">
+        <div class="footer-tagline">
+          Building Trust Through<br><span>Engineering</span> Excellence
+        </div>
+        <div class="footer-badges">
+          <div class="badge-circle">
+            <i class="fa fa-certificate"></i>
+            ISO<br>9001:2015
+          </div>
+          <div class="badge-circle">
+            <i class="fa fa-shield-halved"></i>
+            CE<br>Marked
+          </div>
+          <div class="badge-circle">
+            <i class="fa fa-award"></i>
+            BIS<br>Certified
+          </div>
+          <div class="badge-circle">
+            <i class="fa fa-globe"></i>
+            CMAA<br>Member
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-main">
+    <div class="container">
+      <div class="footer-columns">
+        <div class="footer-brand">
+          <a href="#" class="nav-logo">TECH<span>LERS</span></a>
+          <p>Engineering heavy-duty lifting solutions for the world's most demanding industrial environments. Precision. Power. Reliability.</p>
+          <div class="footer-social">
+            <a href="#" class="social-icon" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" class="social-icon" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+            <a href="#" class="social-icon" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="#" class="social-icon" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h5>Company</h5>
+          <ul>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Leadership Team</a></li>
+            <li><a href="#">Manufacturing Facility</a></li>
+            <li><a href="#">Certifications</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#contact">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Resources</h5>
+          <ul>
+            <li><a href="#">Product Catalog</a></li>
+            <li><a href="#">Technical Brochures</a></li>
+            <li><a href="#">Case Studies</a></li>
+            <li><a href="#">Installation Guides</a></li>
+            <li><a href="#">Safety Standards</a></li>
+            <li><a href="#faq">FAQs</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Social Media</h5>
+          <ul>
+            <li><a href="#"><i class="fab fa-linkedin-in" style="margin-right:4px;"></i> LinkedIn</a></li>
+            <li><a href="#"><i class="fab fa-youtube" style="margin-right:4px;"></i> YouTube</a></li>
+            <li><a href="#"><i class="fab fa-facebook-f" style="margin-right:4px;"></i> Facebook</a></li>
+            <li><a href="#"><i class="fab fa-x-twitter" style="margin-right:4px;"></i> X (Twitter)</a></li>
+            <li><a href="#"><i class="fab fa-instagram" style="margin-right:4px;"></i> Instagram</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="container">
+      <div class="footer-bottom-inner">
+        <p>&copy; 2026 Techlers Engineering Pvt. Ltd. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Use</a>
+          <a href="#">Cookie Policy</a>
+          <a href="#">Sitemap</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ─── Sticky Nav ───
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 10);
+  });
+
+  // ─── Hamburger Menu ───
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+  });
+
+  hamburger.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      hamburger.click();
+    }
+  });
+
+  // Close mobile menu on link click
+  mobileMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      hamburger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+    });
+  });
+
+  // ─── Slider ───
+  const slides = document.querySelectorAll('.slide');
+  const dots = document.querySelectorAll('.dot');
+  let currentSlide = 0;
+  let autoPlayTimer;
+
+  function showSlide(index) {
+    slides[currentSlide].classList.remove('active');
+    dots[currentSlide].classList.remove('active');
+    currentSlide = (index + slides.length) % slides.length;
+    slides[currentSlide].classList.add('active');
+    dots[currentSlide].classList.add('active');
+  }
+
+  function startAutoPlay() {
+    autoPlayTimer = setInterval(() => showSlide(currentSlide + 1), 4500);
+  }
+
+  function resetAutoPlay() {
+    clearInterval(autoPlayTimer);
+    startAutoPlay();
+  }
+
+  document.getElementById('prevSlide').addEventListener('click', () => {
+    showSlide(currentSlide - 1);
+    resetAutoPlay();
+  });
+
+  document.getElementById('nextSlide').addEventListener('click', () => {
+    showSlide(currentSlide + 1);
+    resetAutoPlay();
+  });
+
+  dots.forEach(dot => {
+    dot.addEventListener('click', () => {
+      showSlide(parseInt(dot.dataset.index));
+      resetAutoPlay();
+    });
+  });
+
+  startAutoPlay();
+
+  // ─── Tabs ───
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const tabPanels = document.querySelectorAll('.tab-panel');
+
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      tabBtns.forEach(b => b.classList.remove('active'));
+      tabPanels.forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  // ─── Accordion ───
+  document.querySelectorAll('.accordion-header').forEach(header => {
+    header.addEventListener('click', () => {
+      const item = header.closest('.accordion-item');
+      const isOpen = item.classList.contains('open');
+
+      // Close all
+      document.querySelectorAll('.accordion-item').forEach(i => i.classList.remove('open'));
+
+      // Toggle clicked
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+
+  // ─── Contact Form ───
+  document.getElementById('contactForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const email = document.getElementById('email').value;
+    const company = document.getElementById('company').value;
+
+    if (!email || !company) {
+      alert('Please fill in the required fields (Email and Company Name).');
+      return;
+    }
+
+    const btn = e.target.querySelector('[type=submit]');
+    btn.innerHTML = '<i class="fa fa-circle-check"></i> Message Sent!';
+    btn.style.background = '#27ae60';
+    setTimeout(() => {
+      btn.innerHTML = 'Send Message <i class="fa fa-paper-plane"></i>';
+      btn.style.background = '';
+      e.target.reset();
+    }, 3000);
+  });
+
+  // ─── Smooth Scroll for Anchor Links ───
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', (e) => {
+      const href = anchor.getAttribute('href');
+      if (href === '#') return;
+      const target = document.querySelector(href);
+      if (target) {
+        e.preventDefault();
+        const offset = 70;
+        const top = target.getBoundingClientRect().top + window.scrollY - offset;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    });
+  });
+
+  // ─── Intersection Observer for subtle entrance animations ───
+  if ('IntersectionObserver' in window) {
+    const observerOptions = {
+      threshold: 0.12,
+      rootMargin: '0px 0px -40px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.strength-grid, .tech-grid, .proven-grid, .success-grid, .faq-grid, .contact-grid, .highlights-header, .metric, .check-list li').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(28px)';
+      el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+      observer.observe(el);
+    });
+  }
+</script>
+</body>
+</html>
