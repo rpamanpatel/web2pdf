@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PCTEL Navigation</title>
+  <style>
+    /* ── Reset ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Helvetica Neue', Arial, sans-serif; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* ── Design tokens ── */
+    :root {
+      --navy:       #1a3a5c;
+      --navy-dark:  #122843;
+      --blue:       #1d6fa4;
+      --blue-light: #2a8fd4;
+      --red:        #d7222a;
+      --white:      #ffffff;
+      --gray-light: #f5f7fa;
+      --gray-mid:   #e0e6ed;
+      --text-dark:  #1a1a2e;
+      --text-muted: #5a6a7a;
+      --nav-height: 72px;
+      --top-bar-h:  36px;
+      --transition: 0.22s ease;
+    }
+
+    /* ══════════════════════════════════════
+       TOP UTILITY BAR
+    ══════════════════════════════════════ */
+    .top-bar {
+      background: var(--navy-dark);
+      height: var(--top-bar-h);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 0 40px;
+      gap: 24px;
+    }
+    .top-bar a {
+      color: rgba(255,255,255,0.75);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      transition: color var(--transition);
+    }
+    .top-bar a:hover { color: var(--white); }
+    .top-bar .divider {
+      width: 1px;
+      height: 14px;
+      background: rgba(255,255,255,0.25);
+    }
+    .top-bar .btn-contact {
+      background: var(--red);
+      color: var(--white) !important;
+      padding: 4px 14px;
+      border-radius: 3px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      transition: background var(--transition);
+    }
+    .top-bar .btn-contact:hover { background: #b81c22; }
+
+    /* ══════════════════════════════════════
+       MAIN HEADER / NAV
+    ══════════════════════════════════════ */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--navy);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.25);
+    }
+
+    .nav-wrapper {
+      display: flex;
+      align-items: center;
+      height: var(--nav-height);
+      padding: 0 40px;
+      gap: 0;
+    }
+
+    /* ── Logo ── */
+    .logo {
+      display: flex;
+      flex-direction: column;
+      margin-right: 40px;
+      flex-shrink: 0;
+    }
+    .logo-wordmark {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .logo svg { height: 30px; width: auto; }
+    .logo-sub {
+      font-size: 9.5px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.6);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    /* ── Primary nav ── */
+    .primary-nav {
+      display: flex;
+      align-items: center;
+      height: 100%;
+      flex: 1;
+    }
+    .primary-nav > ul {
+      display: flex;
+      align-items: center;
+      height: 100%;
+      gap: 0;
+    }
+
+    /* Top-level nav item */
+    .nav-item {
+      position: relative;
+      height: 100%;
+      display: flex;
+      align-items: center;
+    }
+    .nav-item > a,
+    .nav-item > button {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      height: 100%;
+      padding: 0 18px;
+      color: rgba(255,255,255,0.90);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      border: none;
+      background: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color var(--transition), background var(--transition);
+      position: relative;
+    }
+    .nav-item > a::after,
+    .nav-item > button::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 50%; right: 50%;
+      height: 3px;
+      background: var(--red);
+      transition: left var(--transition), right var(--transition);
+    }
+    .nav-item:hover > a,
+    .nav-item:hover > button,
+    .nav-item.active > a,
+    .nav-item.active > button {
+      color: var(--white);
+      background: rgba(255,255,255,0.07);
+    }
+    .nav-item:hover > a::after,
+    .nav-item:hover > button::after,
+    .nav-item.active > a::after,
+    .nav-item.active > button::after {
+      left: 0; right: 0;
+    }
+
+    /* Chevron icon */
+    .chevron {
+      width: 10px;
+      height: 6px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: transform var(--transition);
+      flex-shrink: 0;
+    }
+    .nav-item:hover .chevron { transform: rotate(180deg); }
+
+    /* ── Dropdown / Mega-menu ── */
+    .dropdown {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 220px;
+      background: var(--white);
+      border-top: 3px solid var(--red);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-6px);
+      transition: opacity var(--transition), transform var(--transition), visibility var(--transition);
+      border-radius: 0 0 4px 4px;
+    }
+    .nav-item:hover .dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .dropdown li a {
+      display: block;
+      padding: 11px 22px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-dark);
+      border-bottom: 1px solid var(--gray-mid);
+      transition: background var(--transition), color var(--transition), padding var(--transition);
+    }
+    .dropdown li:last-child a { border-bottom: none; }
+    .dropdown li a:hover {
+      background: var(--gray-light);
+      color: var(--blue);
+      padding-left: 28px;
+    }
+
+    /* Mega-menu (Products) */
+    .mega-menu {
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%) translateY(-6px);
+      width: 860px;
+      background: var(--white);
+      border-top: 3px solid var(--red);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity var(--transition), transform var(--transition), visibility var(--transition);
+      border-radius: 0 0 4px 4px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+    }
+    .nav-item:hover .mega-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0);
+    }
+    .mega-col {
+      padding: 28px 24px;
+      border-right: 1px solid var(--gray-mid);
+    }
+    .mega-col:last-child { border-right: none; }
+    .mega-col-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--blue);
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--gray-mid);
+    }
+    .mega-col ul li a {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 0;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-dark);
+      transition: color var(--transition), padding var(--transition);
+      border-bottom: 1px solid transparent;
+    }
+    .mega-col ul li a:hover {
+      color: var(--blue);
+      padding-left: 6px;
+    }
+    .mega-col ul li a .dot {
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--red);
+      flex-shrink: 0;
+    }
+    .mega-cta {
+      grid-column: 1 / -1;
+      background: var(--navy);
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-radius: 0 0 4px 4px;
+    }
+    .mega-cta span {
+      font-size: 13px;
+      color: rgba(255,255,255,0.8);
+    }
+    .mega-cta a {
+      background: var(--red);
+      color: var(--white);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 7px 18px;
+      border-radius: 3px;
+      transition: background var(--transition);
+    }
+    .mega-cta a:hover { background: #b81c22; }
+
+    /* ── Right-side utilities ── */
+    .nav-utils {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-left: auto;
+    }
+    .btn-search {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: rgba(255,255,255,0.8);
+      padding: 6px;
+      transition: color var(--transition);
+      display: flex;
+      align-items: center;
+    }
+    .btn-search:hover { color: var(--white); }
+    .btn-search svg { width: 18px; height: 18px; }
+
+    .btn-nav-cta {
+      background: var(--red);
+      color: var(--white);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 9px 20px;
+      border-radius: 3px;
+      white-space: nowrap;
+      transition: background var(--transition);
+    }
+    .btn-nav-cta:hover { background: #b81c22; }
+
+    /* ── Hamburger (mobile only) ── */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+      margin-left: auto;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ══════════════════════════════════════
+       SEARCH OVERLAY
+    ══════════════════════════════════════ */
+    .search-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(26,58,92,0.95);
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+    .search-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+    .search-box {
+      width: 100%;
+      max-width: 680px;
+      padding: 0 24px;
+    }
+    .search-box label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 12px;
+    }
+    .search-input-row {
+      display: flex;
+      border-bottom: 2px solid rgba(255,255,255,0.5);
+      align-items: center;
+      gap: 12px;
+    }
+    .search-input-row input {
+      flex: 1;
+      background: none;
+      border: none;
+      outline: none;
+      font-size: 28px;
+      color: var(--white);
+      padding: 10px 0;
+    }
+    .search-input-row input::placeholder { color: rgba(255,255,255,0.35); }
+    .search-input-row button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: rgba(255,255,255,0.7);
+    }
+    .search-input-row button svg { width: 26px; height: 26px; }
+    .search-close {
+      position: absolute;
+      top: 24px;
+      right: 32px;
+      background: none;
+      border: none;
+      color: rgba(255,255,255,0.7);
+      font-size: 28px;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .search-close:hover { color: var(--white); }
+
+    /* ══════════════════════════════════════
+       MOBILE NAV  (≤ 1024px)
+    ══════════════════════════════════════ */
+    @media (max-width: 1024px) {
+      .top-bar { padding: 0 20px; gap: 16px; }
+      .top-bar a:not(.btn-contact):not(:last-of-type) { display: none; }
+      .top-bar .divider { display: none; }
+
+      .nav-wrapper { padding: 0 20px; }
+
+      .primary-nav { display: none; }
+      .nav-utils .btn-nav-cta { display: none; }
+
+      .hamburger { display: flex; }
+
+      /* Mobile drawer */
+      .mobile-nav {
+        position: fixed;
+        top: calc(var(--top-bar-h) + var(--nav-height));
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: var(--navy);
+        overflow-y: auto;
+        transform: translateX(100%);
+        transition: transform 0.3s ease;
+        z-index: 999;
+      }
+      .mobile-nav.open {
+        transform: translateX(0);
+      }
+      .mobile-nav-inner { padding: 8px 0 40px; }
+
+      /* Mobile accordion items */
+      .mob-item { border-bottom: 1px solid rgba(255,255,255,0.08); }
+      .mob-item > a,
+      .mob-item > button {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        padding: 16px 24px;
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: rgba(255,255,255,0.92);
+        background: none;
+        border: none;
+        cursor: pointer;
+        text-align: left;
+        text-decoration: none;
+      }
+      .mob-item > a:hover,
+      .mob-item > button:hover { color: var(--white); background: rgba(255,255,255,0.05); }
+
+      .mob-chevron {
+        width: 10px; height: 6px;
+        fill: none; stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round; stroke-linejoin: round;
+        transition: transform 0.25s ease;
+        flex-shrink: 0;
+      }
+      .mob-item.open .mob-chevron { transform: rotate(180deg); }
+
+      .mob-submenu {
+        display: none;
+        background: rgba(0,0,0,0.2);
+        padding: 4px 0;
+      }
+      .mob-item.open .mob-submenu { display: block; }
+
+      .mob-submenu a {
+        display: block;
+        padding: 12px 24px 12px 36px;
+        font-size: 13.5px;
+        font-weight: 500;
+        color: rgba(255,255,255,0.78);
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+        transition: color 0.2s ease, background 0.2s ease;
+      }
+      .mob-submenu a:last-child { border-bottom: none; }
+      .mob-submenu a:hover { color: var(--white); background: rgba(255,255,255,0.07); }
+
+      .mob-submenu-group { padding: 10px 0 4px; }
+      .mob-submenu-group-title {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: rgba(255,255,255,0.4);
+        padding: 6px 24px 4px 36px;
+      }
+
+      .mob-cta-row {
+        padding: 20px 24px;
+        display: flex;
+        gap: 12px;
+      }
+      .mob-cta-row a {
+        flex: 1;
+        text-align: center;
+        padding: 12px;
+        border-radius: 3px;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+      .mob-cta-row .mob-btn-primary {
+        background: var(--red);
+        color: var(--white);
+      }
+      .mob-cta-row .mob-btn-secondary {
+        background: rgba(255,255,255,0.1);
+        color: var(--white);
+        border: 1px solid rgba(255,255,255,0.25);
+      }
+    }
+
+    @media (min-width: 1025px) {
+      .mobile-nav { display: none !important; }
+    }
+
+    /* ══════════════════════════════════════
+       DEMO PAGE STYLES (below nav)
+    ══════════════════════════════════════ */
+    .demo-hero {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 50%, #0d4a7a 100%);
+      min-height: 420px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 60px 24px;
+      color: var(--white);
+    }
+    .demo-hero h1 {
+      font-size: clamp(28px, 5vw, 52px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+    .demo-hero h1 span { color: #5bb8f5; }
+    .demo-hero p {
+      font-size: 16px;
+      color: rgba(255,255,255,0.7);
+      max-width: 540px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     TOP UTILITY BAR
+═══════════════════════════════════════════ -->
+<div class="top-bar">
+  <a href="#">Support</a>
+  <div class="divider"></div>
+  <a href="#">Careers</a>
+  <div class="divider"></div>
+  <a href="#">News</a>
+  <div class="divider"></div>
+  <a href="#" class="btn-contact">Contact Us</a>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     MAIN HEADER
+═══════════════════════════════════════════ -->
+<header class="site-header">
+  <nav class="nav-wrapper" role="navigation" aria-label="Main navigation">
+
+    <!-- Logo -->
+    <a href="#" class="logo" aria-label="PCTEL, An Amphenol Company – Home">
+      <div class="logo-wordmark">
+        <!-- PCTEL SVG wordmark -->
+        <svg viewBox="0 0 120 34" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <text x="2" y="26" font-family="'Helvetica Neue',Arial,sans-serif"
+                font-size="28" font-weight="900" fill="#ffffff" letter-spacing="-1">PCTEL</text>
+        </svg>
+      </div>
+      <span class="logo-sub">An Amphenol Company</span>
+    </a>
+
+    <!-- Desktop Primary Nav -->
+    <div class="primary-nav">
+      <ul>
+
+        <!-- Products (mega-menu) -->
+        <li class="nav-item">
+          <button aria-haspopup="true" aria-expanded="false">
+            Products
+            <svg class="chevron" viewBox="0 0 10 6"><polyline points="1,1 5,5 9,1"/></svg>
+          </button>
+          <div class="mega-menu" role="menu">
+            <div class="mega-col">
+              <div class="mega-col-title">Antenna Products</div>
+              <ul>
+                <li><a href="#"><span class="dot"></span>Cellular / 5G / LTE</a></li>
+                <li><a href="#"><span class="dot"></span>GNSS / GPS Antennas</a></li>
+                <li><a href="#"><span class="dot"></span>Wi-Fi / Bluetooth</a></li>
+                <li><a href="#"><span class="dot"></span>Embedded Antennas</a></li>
+                <li><a href="#"><span class="dot"></span>Combination Antennas</a></li>
+                <li><a href="#"><span class="dot"></span>LMR / TETRA / P25</a></li>
+                <li><a href="#"><span class="dot"></span>ISM / LoRa Antennas</a></li>
+                <li><a href="#"><span class="dot"></span>All Antenna Products →</a></li>
+              </ul>
+            </div>
+            <div class="mega-col">
+              <div class="mega-col-title">Test &amp; Measurement</div>
+              <ul>
+                <li><a href="#"><span class="dot"></span>Scanning Receivers</a></li>
+                <li><a href="#"><span class="dot"></span>Public Safety Testing</a></li>
+                <li><a href="#"><span class="dot"></span>Drive Test Solutions</a></li>
+                <li><a href="#"><span class="dot"></span>Network Planning Tools</a></li>
+                <li><a href="#"><span class="dot"></span>5G NR Test Equipment</a></li>
+                <li><a href="#"><span class="dot"></span>All Test &amp; Measurement →</a></li>
+              </ul>
+              <div style="margin-top:18px">
+                <div class="mega-col-title">Industrial IoT</div>
+                <ul>
+                  <li><a href="#"><span class="dot"></span>IoT Radio Modules</a></li>
+                  <li><a href="#"><span class="dot"></span>Smart Grid Devices</a></li>
+                  <li><a href="#"><span class="dot"></span>All Industrial IoT →</a></li>
+                </ul>
+              </div>
+            </div>
+            <div class="mega-col">
+              <div class="mega-col-title">By Technology</div>
+              <ul>
+                <li><a href="#"><span class="dot"></span>5G Solutions</a></li>
+                <li><a href="#"><span class="dot"></span>FirstNet / LTE</a></li>
+                <li><a href="#"><span class="dot"></span>CBRS / Private LTE</a></li>
+                <li><a href="#"><span class="dot"></span>Wi-Fi 6 / 6E</a></li>
+                <li><a href="#"><span class="dot"></span>GNSS / Timing</a></li>
+              </ul>
+              <div style="margin-top:18px">
+                <div class="mega-col-title">Antenna Capabilities</div>
+                <ul>
+                  <li><a href="#"><span class="dot"></span>Custom Antenna Design</a></li>
+                  <li><a href="#"><span class="dot"></span>Engineering Services</a></li>
+                </ul>
+              </div>
+            </div>
+            <div class="mega-cta">
+              <span>Need help finding the right antenna?</span>
+              <a href="#">Antenna Selector Tool</a>
+            </div>
+          </div>
+        </li>
+
+        <!-- Solutions -->
+        <li class="nav-item">
+          <button aria-haspopup="true" aria-expanded="false">
+            Solutions
+            <svg class="chevron" viewBox="0 0 10 6"><polyline points="1,1 5,5 9,1"/></svg>
+          </button>
+          <div class="dropdown" role="menu">
+            <ul>
+              <li><a href="#">5G &amp; NR</a></li>
+              <li><a href="#">In-Building &amp; Enterprise</a></li>
+              <li><a href="#">Public Safety</a></li>
+              <li><a href="#">FirstNet</a></li>
+              <li><a href="#">CBRS / Private LTE</a></li>
+              <li><a href="#">Industrial IoT</a></li>
+              <li><a href="#">Fleet &amp; Transportation</a></li>
+              <li><a href="#">Smart Grid / Utilities</a></li>
+            </ul>
+          </div>
+        </li>
+
+        <!-- Industries -->
+        <li class="nav-item">
+          <button aria-haspopup="true" aria-expanded="false">
+            Industries
+            <svg class="chevron" viewBox="0 0 10 6"><polyline points="1,1 5,5 9,1"/></svg>
+          </button>
+          <div class="dropdown" role="menu">
+            <ul>
+              <li><a href="#">Public Safety</a></li>
+              <li><a href="#">Transportation</a></li>
+              <li><a href="#">Utilities &amp; Energy</a></li>
+              <li><a href="#">Military &amp; Defense</a></li>
+              <li><a href="#">Agriculture</a></li>
+              <li><a href="#">Mining</a></li>
+              <li><a href="#">Manufacturing</a></li>
+              <li><a href="#">Rail</a></li>
+            </ul>
+          </div>
+        </li>
+
+        <!-- Resources -->
+        <li class="nav-item">
+          <button aria-haspopup="true" aria-expanded="false">
+            Resources
+            <svg class="chevron" viewBox="0 0 10 6"><polyline points="1,1 5,5 9,1"/></svg>
+          </button>
+          <div class="dropdown" role="menu">
+            <ul>
+              <li><a href="#">Resource Library</a></li>
+              <li><a href="#">Case Studies</a></li>
+              <li><a href="#">White Papers</a></li>
+              <li><a href="#">Data Sheets</a></li>
+              <li><a href="#">Application Notes</a></li>
+              <li><a href="#">Videos &amp; Webinars</a></li>
+              <li><a href="#">Blog</a></li>
+              <li><a href="#">Events &amp; Trade Shows</a></li>
+            </ul>
+          </div>
+        </li>
+
+        <!-- About -->
+        <li class="nav-item">
+          <button aria-haspopup="true" aria-expanded="false">
+            About
+            <svg class="chevron" viewBox="0 0 10 6"><polyline points="1,1 5,5 9,1"/></svg>
+          </button>
+          <div class="dropdown" role="menu">
+            <ul>
+              <li><a href="#">About PCTEL</a></li>
+              <li><a href="#">Leadership Team</a></li>
+              <li><a href="#">News &amp; Press Releases</a></li>
+              <li><a href="#">Careers</a></li>
+              <li><a href="#">Partners &amp; Distributors</a></li>
+              <li><a href="#">Certifications &amp; Awards</a></li>
+            </ul>
+          </div>
+        </li>
+
+      </ul>
+    </div>
+
+    <!-- Right utilities -->
+    <div class="nav-utils">
+      <button class="btn-search" id="searchToggle" aria-label="Open search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+      </button>
+      <a href="#" class="btn-nav-cta">Contact Us</a>
+    </div>
+
+    <!-- Hamburger (mobile) -->
+    <button class="hamburger" id="hamburger" aria-label="Toggle mobile menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+  </nav>
+</header>
+
+<!-- ═══════════════════════════════════════════
+     MOBILE DRAWER NAV
+═══════════════════════════════════════════ -->
+<nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation" aria-hidden="true">
+  <div class="mobile-nav-inner">
+
+    <!-- Products -->
+    <div class="mob-item">
+      <button class="mob-toggle">
+        Products
+        <svg class="mob-chevron" viewBox="0 0 10 6"><polyline points="1,1 5,5 9,1"/></svg>
+      </button>
+      <div class="mob-submenu">
+        <div class="mob-submenu-group">
+          <div class="mob-submenu-group-title">Antenna Products</div>
+          <a href="#">Cellular / 5G / LTE</a>
+          <a href="#">GNSS / GPS Antennas</a>
+          <a href="#">Wi-Fi / Bluetooth</a>
+          <a href="#">Embedded Antennas</a>
+          <a href="#">Combination Antennas</a>
+          <a href="#">LMR / TETRA / P25</a>
+          <a href="#">All Antenna Products</a>
+        </div>
+        <div class="mob-submenu-group">
+          <div class="mob-submenu-group-title">Test &amp; Measurement</div>
+          <a href="#">Scanning Receivers</a>
+          <a href="#">Public Safety Testing</a>
+          <a href="#">5G NR Test Equipment</a>
+          <a href="#">All Test &amp; Measurement</a>
+        </div>
+        <div class="mob-submenu-group">
+          <div class="mob-submenu-group-title">Industrial IoT</div>
+          <a href="#">IoT Radio Modules</a>
+          <a href="#">Smart Grid Devices</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Solutions -->
+    <div class="mob-item">
+      <button class="mob-toggle">
+        Solutions
+        <svg class="mob-chevron" viewBox="0 0 10 6"><polyline points="1,1 5,5 9,1"/></svg>
+      </button>
+      <div class="mob-submenu">
+        <a href="#">5G &amp; NR</a>
+        <a href="#">In-Building &amp; Enterprise</a>
+        <a href="#">Public Safety</a>
+        <a href="#">FirstNet</a>
+        <a href="#">CBRS / Private LTE</a>
+        <a href="#">Industrial IoT</a>
+        <a href="#">Fleet &amp; Transportation</a>
+        <a href="#">Smart Grid / Utilities</a>
+      </div>
+    </div>
+
+    <!-- Industries -->
+    <div class="mob-item">
+      <button class="mob-toggle">
+        Industries
+        <svg class="mob-chevron" viewBox="0 0 10 6"><polyline points="1,1 5,5 9,1"/></svg>
+      </button>
+      <div class="mob-submenu">
+        <a href="#">Public Safety</a>
+        <a href="#">Transportation</a>
+        <a href="#">Utilities &amp; Energy</a>
+        <a href="#">Military &amp; Defense</a>
+        <a href="#">Agriculture</a>
+        <a href="#">Mining</a>
+        <a href="#">Manufacturing</a>
+        <a href="#">Rail</a>
+      </div>
+    </div>
+
+    <!-- Resources -->
+    <div class="mob-item">
+      <button class="mob-toggle">
+        Resources
+        <svg class="mob-chevron" viewBox="0 0 10 6"><polyline points="1,1 5,5 9,1"/></svg>
+      </button>
+      <div class="mob-submenu">
+        <a href="#">Resource Library</a>
+        <a href="#">Case Studies</a>
+        <a href="#">White Papers</a>
+        <a href="#">Data Sheets</a>
+        <a href="#">Application Notes</a>
+        <a href="#">Videos &amp; Webinars</a>
+        <a href="#">Blog</a>
+        <a href="#">Events &amp; Trade Shows</a>
+      </div>
+    </div>
+
+    <!-- About -->
+    <div class="mob-item">
+      <button class="mob-toggle">
+        About
+        <svg class="mob-chevron" viewBox="0 0 10 6"><polyline points="1,1 5,5 9,1"/></svg>
+      </button>
+      <div class="mob-submenu">
+        <a href="#">About PCTEL</a>
+        <a href="#">Leadership Team</a>
+        <a href="#">News &amp; Press Releases</a>
+        <a href="#">Careers</a>
+        <a href="#">Partners &amp; Distributors</a>
+        <a href="#">Certifications &amp; Awards</a>
+      </div>
+    </div>
+
+    <!-- Support (direct link) -->
+    <div class="mob-item">
+      <a href="#">Support</a>
+    </div>
+
+    <!-- CTA buttons -->
+    <div class="mob-cta-row">
+      <a href="#" class="mob-btn-primary">Contact Us</a>
+      <a href="#" class="mob-btn-secondary">Find a Distributor</a>
+    </div>
+
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════
+     SEARCH OVERLAY
+═══════════════════════════════════════════ -->
+<div class="search-overlay" id="searchOverlay" role="dialog" aria-label="Site search" aria-modal="true">
+  <button class="search-close" id="searchClose" aria-label="Close search">&times;</button>
+  <div class="search-box">
+    <label for="searchInput">Search PCTEL</label>
+    <div class="search-input-row">
+      <input id="searchInput" type="text" placeholder="e.g. 5G antenna, scanning receiver…" autocomplete="off" />
+      <button aria-label="Submit search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     DEMO HERO (shows nav in context)
+═══════════════════════════════════════════ -->
+<section class="demo-hero">
+  <h1>Purpose-Built <span>Wireless</span> Solutions</h1>
+  <p>Antennas, industrial IoT devices, and network test &amp; measurement solutions for mission-critical applications.</p>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     JAVASCRIPT
+═══════════════════════════════════════════ -->
+<script>
+  // ── Hamburger / mobile drawer ──
+  const hamburger  = document.getElementById('hamburger');
+  const mobileNav  = document.getElementById('mobileNav');
+
+  hamburger.addEventListener('click', () => {
+    const isOpen = mobileNav.classList.toggle('open');
+    hamburger.classList.toggle('open', isOpen);
+    hamburger.setAttribute('aria-expanded', isOpen);
+    mobileNav.setAttribute('aria-hidden', !isOpen);
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  });
+
+  // ── Mobile accordion ──
+  document.querySelectorAll('.mob-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.mob-item');
+      const wasOpen = item.classList.contains('open');
+      // Close all
+      document.querySelectorAll('.mob-item').forEach(i => i.classList.remove('open'));
+      if (!wasOpen) item.classList.add('open');
+    });
+  });
+
+  // ── Search overlay ──
+  const searchToggle  = document.getElementById('searchToggle');
+  const searchOverlay = document.getElementById('searchOverlay');
+  const searchClose   = document.getElementById('searchClose');
+  const searchInput   = document.getElementById('searchInput');
+
+  searchToggle.addEventListener('click', () => {
+    searchOverlay.classList.add('open');
+    setTimeout(() => searchInput.focus(), 50);
+  });
+  searchClose.addEventListener('click', () => searchOverlay.classList.remove('open'));
+  searchOverlay.addEventListener('click', (e) => {
+    if (e.target === searchOverlay) searchOverlay.classList.remove('open');
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') searchOverlay.classList.remove('open');
+  });
+
+  // ── Close mobile nav on resize to desktop ──
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 1024) {
+      mobileNav.classList.remove('open');
+      hamburger.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+      mobileNav.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+  });
+
+  // ── Keyboard nav: close dropdowns on Escape ──
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      document.activeElement.blur();
+    }
+  });
+</script>
+
+</body>
+</html>
