@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rotating Globe</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #0a0e1a;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      font-family: 'Segoe UI', sans-serif;
+      overflow: hidden;
+    }
+
+    h1 {
+      color: #ffffff;
+      font-size: 1.6rem;
+      font-weight: 300;
+      letter-spacing: 0.12em;
+      margin-bottom: 2rem;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+
+    #globe-container {
+      position: relative;
+      width: 520px;
+      height: 520px;
+    }
+
+    /* Outer glow ring */
+    #globe-container::before {
+      content: '';
+      position: absolute;
+      inset: -18px;
+      border-radius: 50%;
+      background: radial-gradient(circle, transparent 48%, rgba(99, 179, 237, 0.08) 70%, transparent 100%);
+      pointer-events: none;
+    }
+
+    canvas {
+      border-radius: 50%;
+      box-shadow:
+        0 0 60px rgba(99, 179, 237, 0.18),
+        0 0 120px rgba(99, 179, 237, 0.08),
+        inset 0 0 60px rgba(0,0,0,0.4);
+      display: block;
+    }
+
+    .legend {
+      display: flex;
+      gap: 2rem;
+      margin-top: 2.2rem;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: rgba(255,255,255,0.7);
+      font-size: 0.82rem;
+      letter-spacing: 0.05em;
+    }
+
+    .legend-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Our Global Presence</h1>
+
+  <div id="globe-container">
+    <canvas id="globe" width="520" height="520"></canvas>
+  </div>
+
+  <div class="legend">
+    <div class="legend-item">
+      <div class="legend-dot" style="background:#f6ad55;box-shadow:0 0 6px #f6ad55;"></div>
+      <span>UAE</span>
+    </div>
+    <div class="legend-item">
+      <div class="legend-dot" style="background:#68d391;box-shadow:0 0 6px #68d391;"></div>
+      <span>Canada</span>
+    </div>
+    <div class="legend-item">
+      <div class="legend-dot" style="background:#fc8181;box-shadow:0 0 6px #fc8181;"></div>
+      <span>India</span>
+    </div>
+  </div>
+
+  <!-- D3 v7 + TopoJSON -->
+  <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
+
+  <script>
+    const canvas = document.getElementById('globe');
+    const ctx = canvas.getContext('2d');
+    const W = canvas.width, H = canvas.height, R = W / 2 - 10;
+
+    const HIGHLIGHTS = {
+      'United Arab Emirates': { fill: 'rgba(246,173,85,0.85)',  glow: '#f6ad55' },
+      'Canada':               { fill: 'rgba(104,211,145,0.85)', glow: '#68d391' },
+      'India':                { fill: 'rgba(252,129,129,0.85)', glow: '#fc8181' },
+    };
+
+    const projection = d3.geoOrthographic()
+      .scale(R)
+      .translate([W / 2, H / 2])
+      .clipAngle(90);
+
+    const path = d3.geoPath(projection, ctx);
+
+    // Rotation state
+    let lambda = 30, phi = -15;
+    let dragging = false, dragStart = null, rotStart = null;
+    let autoRotate = true;
+
+    // Load world data
+    fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json')
+      .then(r => r.json())
+      .then(world => {
+        const countries = topojson.feature(world, world.objects.countries);
+        const borders   = topojson.mesh(world, world.objects.countries, (a, b) => a !== b);
+
+        // Country name lookup via numeric ISO codes
+        const NAME_MAP = buildNameMap();
+
+        function draw() {
+          ctx.clearRect(0, 0, W, H);
+          projection.rotate([lambda, phi, 0]);
+
+          // Ocean
+          const sphere = {type: 'Sphere'};
+          const oceanGrad = ctx.createRadialGradient(W*0.42, H*0.38, R*0.05, W/2, H/2, R);
+          oceanGrad.addColorStop(0, '#1a2744');
+          oceanGrad.addColorStop(1, '#0d1a30');
+          ctx.beginPath(); path(sphere);
+          ctx.fillStyle = oceanGrad; ctx.fill();
+
+          // Graticule
+          const graticule = d3.geoGraticule()();
+          ctx.beginPath(); path(graticule);
+          ctx.strokeStyle = 'rgba(99,179,237,0.07)';
+          ctx.lineWidth = 0.5; ctx.stroke();
+
+          // Countries
+          countries.features.forEach(feature => {
+            const name = NAME_MAP[+feature.id] || '';
+            const hi = HIGHLIGHTS[name];
+
+            ctx.beginPath(); path(feature);
+
+            if (hi) {
+              ctx.fillStyle = hi.fill;
+              ctx.shadowColor = hi.glow;
+              ctx.shadowBlur = 18;
+            } else {
+              ctx.fillStyle = 'rgba(55, 90, 140, 0.75)';
+              ctx.shadowBlur = 0;
+            }
+            ctx.fill();
+            ctx.shadowBlur = 0;
+          });
+
+          // Borders
+          ctx.beginPath(); path(borders);
+          ctx.strokeStyle = 'rgba(150,200,255,0.18)';
+          ctx.lineWidth = 0.5; ctx.stroke();
+
+          // Sphere outline
+          ctx.beginPath(); path(sphere);
+          ctx.strokeStyle = 'rgba(99,179,237,0.35)';
+          ctx.lineWidth = 1.5; ctx.stroke();
+
+          // Specular highlight
+          const specGrad = ctx.createRadialGradient(W*0.36, H*0.32, 0, W*0.36, H*0.32, R*0.65);
+          specGrad.addColorStop(0, 'rgba(255,255,255,0.10)');
+          specGrad.addColorStop(0.5, 'rgba(255,255,255,0.02)');
+          specGrad.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.beginPath(); path(sphere);
+          ctx.fillStyle = specGrad; ctx.fill();
+        }
+
+        // Auto rotation
+        let last = 0;
+        function animate(ts) {
+          if (autoRotate) {
+            const dt = ts - last;
+            lambda += dt * 0.012;
+          }
+          last = ts;
+          draw();
+          requestAnimationFrame(animate);
+        }
+        requestAnimationFrame(animate);
+
+        // Drag to rotate
+        canvas.addEventListener('mousedown', e => {
+          dragging = true; autoRotate = false;
+          dragStart = [e.clientX, e.clientY];
+          rotStart = [lambda, phi];
+        });
+        window.addEventListener('mousemove', e => {
+          if (!dragging) return;
+          const dx = e.clientX - dragStart[0];
+          const dy = e.clientY - dragStart[1];
+          lambda = rotStart[0] + dx * 0.35;
+          phi    = Math.max(-90, Math.min(90, rotStart[1] - dy * 0.35));
+        });
+        window.addEventListener('mouseup', () => {
+          dragging = false;
+          setTimeout(() => { autoRotate = true; }, 2000);
+        });
+
+        // Touch support
+        canvas.addEventListener('touchstart', e => {
+          dragging = true; autoRotate = false;
+          dragStart = [e.touches[0].clientX, e.touches[0].clientY];
+          rotStart = [lambda, phi];
+        }, {passive: true});
+        window.addEventListener('touchmove', e => {
+          if (!dragging) return;
+          const dx = e.touches[0].clientX - dragStart[0];
+          const dy = e.touches[0].clientY - dragStart[1];
+          lambda = rotStart[0] + dx * 0.35;
+          phi    = Math.max(-90, Math.min(90, rotStart[1] - dy * 0.35));
+        }, {passive: true});
+        window.addEventListener('touchend', () => {
+          dragging = false;
+          setTimeout(() => { autoRotate = true; }, 2000);
+        });
+      });
+
+    // ISO 3166-1 numeric → country name (subset)
+    function buildNameMap() {
+      return {
+        4:'Afghanistan',8:'Albania',12:'Algeria',24:'Angola',32:'Argentina',
+        36:'Australia',40:'Austria',50:'Bangladesh',56:'Belgium',64:'Bhutan',
+        68:'Bolivia',76:'Brazil',100:'Bulgaria',104:'Myanmar',116:'Cambodia',
+        120:'Cameroon',124:'Canada',144:'Sri Lanka',152:'Chile',156:'China',
+        170:'Colombia',180:'Democratic Republic of the Congo',188:'Costa Rica',
+        191:'Croatia',192:'Cuba',196:'Cyprus',203:'Czech Republic',
+        208:'Denmark',218:'Ecuador',818:'Egypt',231:'Ethiopia',
+        246:'Finland',250:'France',266:'Gabon',276:'Germany',
+        288:'Ghana',300:'Greece',320:'Guatemala',332:'Haiti',
+        340:'Honduras',356:'India',360:'Indonesia',364:'Iran',
+        368:'Iraq',372:'Ireland',376:'Israel',380:'Italy',
+        388:'Jamaica',392:'Japan',400:'Jordan',398:'Kazakhstan',
+        404:'Kenya',410:'South Korea',408:'North Korea',414:'Kuwait',
+        418:'Laos',422:'Lebanon',430:'Liberia',434:'Libya',
+        442:'Luxembourg',484:'Mexico',496:'Mongolia',504:'Morocco',
+        516:'Namibia',524:'Nepal',528:'Netherlands',554:'New Zealand',
+        558:'Nicaragua',566:'Nigeria',578:'Norway',512:'Oman',
+        586:'Pakistan',591:'Panama',598:'Papua New Guinea',600:'Paraguay',
+        604:'Peru',608:'Philippines',616:'Poland',620:'Portugal',
+        630:'Puerto Rico',634:'Qatar',642:'Romania',643:'Russia',
+        646:'Rwanda',682:'Saudi Arabia',686:'Senegal',694:'Sierra Leone',
+        706:'Somalia',710:'South Africa',724:'Spain',729:'Sudan',
+        752:'Sweden',756:'Switzerland',760:'Syria',158:'Taiwan',
+        762:'Tajikistan',764:'Thailand',768:'Togo',780:'Trinidad and Tobago',
+        788:'Tunisia',792:'Turkey',800:'Uganda',804:'Ukraine',
+        784:'United Arab Emirates',826:'United Kingdom',
+        840:'United States of America',858:'Uruguay',
+        860:'Uzbekistan',862:'Venezuela',704:'Vietnam',
+        887:'Yemen',894:'Zambia',716:'Zimbabwe'
+      };
+    }
+  </script>
+</body>
+</html>
