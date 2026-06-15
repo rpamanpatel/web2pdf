@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Industries We Serve</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: #f0f0f0;
+      min-height: 100vh;
+    }
+
+    /* ── Section ──────────────────────────────────────────── */
+    .industries-section {
+      padding: 80px 24px 100px;
+      text-align: center;
+    }
+
+    .section-heading {
+      font-size: clamp(32px, 6vw, 52px);
+      font-weight: 800;
+      color: #111;
+      line-height: 1.15;
+      margin-bottom: 60px;
+    }
+
+    /* ── Grid ─────────────────────────────────────────────── */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 28px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* ── Card ─────────────────────────────────────────────── */
+    .industry-card {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+      cursor: pointer;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.18);
+
+      /* start hidden — spiral in on scroll */
+      opacity: 0;
+      transform: rotate(var(--start-rot)) scale(0.55) translateY(40px);
+      transition:
+        opacity 0.7s cubic-bezier(.22,.68,0,1.3),
+        transform 0.7s cubic-bezier(.22,.68,0,1.3),
+        box-shadow 0.3s ease;
+    }
+
+    .industry-card.visible {
+      opacity: 1;
+      transform: rotate(0deg) scale(1) translateY(0);
+    }
+
+    .industry-card:hover {
+      box-shadow: 0 16px 50px rgba(0,0,0,0.30);
+      transform: scale(1.03);
+    }
+
+    /* background image fills the card */
+    .card-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      transition: transform 0.5s ease;
+    }
+    .industry-card:hover .card-bg {
+      transform: scale(1.06);
+    }
+
+    /* dark overlay so text is always readable */
+    .card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        160deg,
+        rgba(0,0,0,0.10) 0%,
+        rgba(0,0,0,0.55) 100%
+      );
+    }
+
+    /* label */
+    .card-label {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(22px, 3.5vw, 32px);
+      font-weight: 700;
+      color: rgba(255,255,255,0.90);
+      letter-spacing: 0.5px;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.5);
+      text-align: center;
+      padding: 16px;
+      line-height: 1.25;
+    }
+
+    /* ── Per-card backgrounds (CSS gradients as fallbacks) ── */
+    .card-cyber    { --start-rot: -12deg; }
+    .card-finance  { --start-rot:  10deg; }
+    .card-health   { --start-rot: -8deg;  }
+    .card-edu      { --start-rot:  14deg; }
+    .card-retail   { --start-rot: -10deg; }
+    .card-mfg      { --start-rot:  9deg;  }
+    .card-legal    { --start-rot: -13deg; }
+    .card-energy   { --start-rot:  11deg; }
+
+    .card-cyber   .card-bg { background-color: #1a237e;
+      background-image: url('https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&q=80'); }
+    .card-finance .card-bg { background-color: #1b5e20;
+      background-image: url('https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=800&q=80'); }
+    .card-health  .card-bg { background-color: #b71c1c;
+      background-image: url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800&q=80'); }
+    .card-edu     .card-bg { background-color: #4a148c;
+      background-image: url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800&q=80'); }
+    .card-retail  .card-bg { background-color: #e65100;
+      background-image: url('https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=800&q=80'); }
+    .card-mfg     .card-bg { background-color: #37474f;
+      background-image: url('https://images.unsplash.com/photo-1565043666747-69f6646db940?w=800&q=80'); }
+    .card-legal   .card-bg { background-color: #212121;
+      background-image: url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=800&q=80'); }
+    .card-energy  .card-bg { background-color: #f57f17;
+      background-image: url('https://images.unsplash.com/photo-1466611653911-95081537e5b7?w=800&q=80'); }
+
+    /* staggered delay per card */
+    .industry-card:nth-child(1) { transition-delay: 0.00s; }
+    .industry-card:nth-child(2) { transition-delay: 0.08s; }
+    .industry-card:nth-child(3) { transition-delay: 0.16s; }
+    .industry-card:nth-child(4) { transition-delay: 0.24s; }
+    .industry-card:nth-child(5) { transition-delay: 0.32s; }
+    .industry-card:nth-child(6) { transition-delay: 0.40s; }
+    .industry-card:nth-child(7) { transition-delay: 0.48s; }
+    .industry-card:nth-child(8) { transition-delay: 0.56s; }
+
+    /* ── Responsive ───────────────────────────────────────── */
+    @media (max-width: 600px) {
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<section class="industries-section">
+  <h2 class="section-heading">Areas We<br>Serve / Expertise</h2>
+
+  <div class="cards-grid">
+
+    <div class="industry-card card-cyber">
+      <div class="card-bg"></div>
+      <div class="card-overlay"></div>
+      <div class="card-label">Cyber<br>Security</div>
+    </div>
+
+    <div class="industry-card card-finance">
+      <div class="card-bg"></div>
+      <div class="card-overlay"></div>
+      <div class="card-label">Finance &amp;<br>Banking</div>
+    </div>
+
+    <div class="industry-card card-health">
+      <div class="card-bg"></div>
+      <div class="card-overlay"></div>
+      <div class="card-label">Healthcare</div>
+    </div>
+
+    <div class="industry-card card-edu">
+      <div class="card-bg"></div>
+      <div class="card-overlay"></div>
+      <div class="card-label">Education</div>
+    </div>
+
+    <div class="industry-card card-retail">
+      <div class="card-bg"></div>
+      <div class="card-overlay"></div>
+      <div class="card-label">Retail &amp;<br>E-Commerce</div>
+    </div>
+
+    <div class="industry-card card-mfg">
+      <div class="card-bg"></div>
+      <div class="card-overlay"></div>
+      <div class="card-label">Manufacturing</div>
+    </div>
+
+    <div class="industry-card card-legal">
+      <div class="card-bg"></div>
+      <div class="card-overlay"></div>
+      <div class="card-label">Legal &amp;<br>Compliance</div>
+    </div>
+
+    <div class="industry-card card-energy">
+      <div class="card-bg"></div>
+      <div class="card-overlay"></div>
+      <div class="card-label">Energy &amp;<br>Utilities</div>
+    </div>
+
+  </div>
+</section>
+
+<script>
+  const cards = document.querySelectorAll('.industry-card');
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target); // animate once
+        }
+      });
+    },
+    { threshold: 0.15 }
+  );
+
+  cards.forEach((card) => observer.observe(card));
+</script>
+
+</body>
+</html>
