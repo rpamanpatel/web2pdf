@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Link2, Settings, MoreHorizontal, Bookmark, FileText } from 'lucide-react';
+import ExpertiseCarousel from '../components/ExpertiseCarousel';
 
 const recentFiles = [
   { id: '1', name: 'React-Documentation-v18.pdf', size: '2.4 MB', date: 'Today, 2:30 PM', type: 'PDF' },
@@ -110,6 +111,11 @@ export default function Home() {
               </div>
             ))}
           </div>
+        </div>
+
+        {/* Expertise Carousel */}
+        <div style={{ margin: '0 -16px 24px' }}>
+          <ExpertiseCarousel />
         </div>
 
         {/* Saved URLs */}
